@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Cybersecurity — Scenario Quiz & Checklist</title>
+  <meta name="description" content="Scenario-based cybersecurity quiz for students plus checklist and resources."/>
+  <style>
+    :root{
+      --bg-1:#071022; --bg-2:#071a2b; --accent:#06b6d4; --accent-dark:#0591a8;
+      --accent-2:#ff7a59; --muted:#94a3b8; --card-bg: rgba(255,255,255,0.03);
+      --text:#e6eef6; --radius:12px; --max-width:1150px;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; padding:28px 16px;
+      background:
+        radial-gradient(1200px 500px at 10% 8%, rgba(6,182,212,0.04), transparent),
+        linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; justify-content:center;
+    }
+    .wrap{max-width:var(--max-width); width:100%;}
+    header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+    .logo{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--card-bg);border:1px solid rgba(255,255,255,0.02)}
+    .badge{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#0ea5a4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#04202a;font-size:18px;box-shadow:0 8px 24px rgba(6,182,212,0.08)}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:14px}
+    main{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    @media (max-width:1100px){ main{grid-template-columns:1fr 360px} }
+    @media (max-width:980px){ main{grid-template-columns:1fr} }
+
+    /* Cards */
+    section.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius); padding:18px; box-shadow:0 12px 40px rgba(2,6,12,0.6); border:1px solid rgba(255,255,255,0.04);}
+    .small.card{padding:12px}
+
+    /* KPI */
+    .kpi-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .kpi{background:rgba(255,255,255,0.02);padding:10px 12px;border-radius:10px;min-width:120px}
+    .kpi b{display:block;font-size:18px}
+
+    /* Buttons */
+    .btn{padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:#04202a;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(6,182,212,0.12);transition:transform .12s ease,box-shadow .12s ease}
+    .btn:hover{transform:translateY(-3px)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);box-shadow:none}
+    .btn.small{padding:8px 10px;font-size:14px}
+
+    /* QUIZ styles */
+    .quiz-card{background:#f6fbfd;color:#04202a;border-radius:12px;padding:16px;box-shadow:0 12px 30px rgba(2,6,12,0.25);border:1px solid rgba(4,10,12,0.06)}
+    .scenario{font-weight:700;margin-bottom:8px;color:#0b3b40}
+    .question{font-weight:800;margin-bottom:10px}
+    .options{display:grid;gap:10px;margin-bottom:8px}
+    .choice{
+      display:block;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid rgba(4,10,12,0.06);
+      background:linear-gradient(180deg,#ffffff,#eef9fb);cursor:pointer;font-weight:700;font-size:15px;color:#04202a;box-shadow:0 6px 18px rgba(2,6,12,0.06)
+    }
+    .choice:hover{transform:translateY(-3px)}
+    .choice[disabled]{opacity:0.92;cursor:default;transform:none}
+    .choice.correct{background: linear-gradient(90deg, #e6fff0, #d7fff0);border-color:#2dbb74;color:#063a24;box-shadow:0 10px 24px rgba(45,187,116,0.08)}
+    .choice.wrong{background: linear-gradient(90deg,#fff0f0,#ffeded);border-color:#e05a5a;color:#5a1a1a;box-shadow:0 10px 24px rgba(224,90,90,0.06)}
+    .explain{margin-top:12px;padding:12px;border-radius:8px;background:rgba(2,8,12,0.04);color:#04202a}
+    .explain h4{margin:0 0 8px;font-size:15px}
+
+    /* Navigation buttons (visible) */
+    .nav-container{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .nav-btn{
+      flex:1;min-width:120px;padding:12px;border-radius:10px;border:none;background:var(--accent);color:#04202a;font-weight:800;cursor:pointer;
+      box-shadow:0 10px 26px rgba(6,182,212,0.15);transition:all .14s ease;font-size:15px;
+    }
+    .nav-btn:hover{background:var(--accent-dark);transform:translateY(-3px)}
+    .nav-btn.secondary{background:#ffffff;color:#04202a;box-shadow:0 8px 20px rgba(0,0,0,0.12)}
+
+    /* Explanations panel */
+    #explanationsArea > .expl-panel{margin-bottom:12px;padding:12px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+
+    /* Misc */
+    .small-muted{font-size:13px;color:var(--muted)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    code.kbd{background:#04202a;color:var(--text);padding:2px 6px;border-radius:4px;font-weight:700}
+    @media (max-width:520px){
+      .nav-btn{min-width:40%; font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="logo" aria-hidden="false">
+        <div class="badge">CY</div>
+        <div>
+          <h1>Student Cybersecurity — Scenario Quiz & Checklist</h1>
+          <p class="lead">Practice real-life responses; get immediate actions and downloadable checklists.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT: content -->
+      <section class="card" aria-labelledby="problem">
+        <h2 id="problem" class="section-title">Scenario-based Quiz</h2>
+        <p class="small-muted">Each scenario shows a common real-life situation. Choose the best immediate action — you'll get a clear explanation and step-by-step recommended actions.</p>
+
+        <div class="kpi-row" aria-hidden="true">
+          <div class="kpi"><span class="small-muted">Respondents who faced an attack</span><b id="kpi-attacks">23%</b></div>
+          <div class="kpi"><span class="small-muted">Know 2FA</span><b id="kpi-2fa">68%</b></div>
+          <div class="kpi"><span class="small-muted">Top threat</span><b id="kpi-top">Phishing</b></div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" id="startQuiz">Start scenario quiz</button>
+          <button class="btn ghost" id="downloadChecklist">Download checklist (.txt)</button>
+          <button class="btn ghost" id="downloadPrintable">Download printable checklist (HTML)</button>
+        </div>
+
+        <p class="small-muted" style="margin-top:12px">Tip: press <code class="kbd">Alt+Q</code> to start the quiz quickly.</p>
+
+        <hr style="margin:18px 0;border-color:rgba(255,255,255,0.03)">
+
+        <h3 class="section-title">Reviewed scenarios & actions</h3>
+        <p class="small-muted">Newly answered scenarios appear at the top. Use <strong>Show all explanations</strong> in the quiz card to see them in order.</p>
+
+        <!-- Explanations area -->
+        <div id="explanationsArea" aria-live="polite" style="margin-top:12px"></div>
+      </section>
+
+      <!-- RIGHT: quiz sidebar -->
+      <aside class="card small" style="position:sticky; top:28px; height:fit-content;">
+        <h4 class="section-title">Quiz</h4>
+        <div id="quiz" class="quiz-card" aria-live="polite">
+          <div class="small-muted" id="quiz-prompt">Press <strong>Start scenario quiz</strong> (or <code class="kbd">Alt+Q</code>).</div>
+        </div>
+
+        <div style="margin-top:12px" class="small-muted">
+          <strong>Quick resources</strong>
+          <ul style="margin:8px 0 0 16px">
+            <li>Authenticator apps: Google Authenticator, Authy</li>
+            <li>Password managers: Bitwarden (free), 1Password</li>
+            <li>Report incidents to campus IT: <code>it-helpdesk@yourcollege.edu</code></li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <!-- copyright will be filled dynamically by JS -->
+      <div id="copyright" aria-hidden="false" style="margin-top:6px; color:var(--muted);"></div>
+    </footer>
+  </div>
+
+  <script>
+    // ---------- Checklist functions ----------
+    function getChecklistText() {
+      const now = new Date();
+      const dateStr = now.toLocaleString();
+      const header = `Student Cybersecurity Checklist
+Source: Research report (problem statement & recommendations)
+Generated: ${dateStr}
+
+`;
+      const items = [
+        "Enable Two-Factor Authentication (2FA) on email, social accounts, and financial services. Prefer authenticator apps or hardware keys.",
+        "Install and configure a password manager (e.g., Bitwarden, 1Password). Use unique, strong passwords for each important account.",
+        "Enable automatic updates for your operating system, browser, and apps. Check for updates weekly if auto-updates are off.",
+        "Avoid using public/open Wi-Fi for banking or sensitive tasks; use mobile data or a trusted VPN if necessary.",
+        "Be suspicious of unsolicited emails asking for credentials or payments. Verify sender domains and never click unknown links.",
+        "Back up important files to encrypted cloud storage or external drives and test restoring backups regularly.",
+        "Set device locks (PIN/biometric) and enable full-disk encryption when available (BitLocker, FileVault).",
+        "Configure secure account recovery (secondary email, recovery codes). Store recovery codes in a password manager or offline safe place.",
+        "Install reputable antivirus/anti-malware and run regular scans if you suspect compromise.",
+        "If suspecting financial compromise, contact your bank immediately, freeze/change credentials, and monitor transactions.",
+        "Report suspicious emails, messages, or incidents to your campus IT/helpdesk with screenshots/headers.",
+        "Participate in phishing-awareness trainings and simulated phishing tests offered by your institution.",
+        "Limit personal data on social media; audit privacy settings and remove sensitive details.",
+        "Use browser safe-browsing features and reputation extensions to reduce risk of visiting malicious sites.",
+        "Have a simple incident response plan: (1) disconnect from network, (2) change passwords from a secure device, (3) alert IT, (4) document the incident.",
+        "Encourage peers: share this checklist and promote 2FA/password-manager usage in student groups.",
+        "Contacts & resources: Campus IT Helpdesk: it-helpdesk@yourcollege.edu (replace with real contact)."
+      ];
+      let body = "";
+      for (let i = 0; i < items.length; i++) {
+        body += `${i+1}. ${items[i]}\n\n`;
+      }
+      return header + body + "\n-- End of checklist --\n";
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function getPrintableHTML() {
+      const now = new Date(); const dateStr = now.toLocaleString();
+      const title = "Student Cybersecurity Checklist";
+      const items = [
+        "Enable Two-Factor Authentication (2FA) on email, social accounts, and financial services. Prefer authenticator apps or hardware keys.",
+        "Install and configure a password manager (e.g., Bitwarden, 1Password). Use unique, strong passwords for each important account.",
+        "Enable automatic updates for your operating system, browser, and apps. Check for updates weekly if auto-updates are off.",
+        "Avoid using public/open Wi-Fi for banking or sensitive tasks; use mobile data or a trusted VPN if necessary.",
+        "Be suspicious of unsolicited emails asking for credentials or payments. Verify sender domains and never click unknown links.",
+        "Back up important files to encrypted cloud storage or external drives and test restoring backups regularly.",
+        "Set device locks (PIN/biometric) and enable full-disk encryption when available (BitLocker, FileVault).",
+        "Configure secure account recovery (secondary email, recovery codes). Store recovery codes in a password manager or offline safe place.",
+        "Install reputable antivirus/anti-malware and run regular scans if you suspect compromise.",
+        "If suspecting financial compromise, contact your bank immediately, freeze/change credentials, and monitor transactions.",
+        "Report suspicious emails, messages, or incidents to your campus IT/helpdesk with screenshots/headers.",
+        "Participate in phishing-awareness trainings and simulated phishing tests offered by your institution.",
+        "Limit personal data on social media; audit privacy settings and remove sensitive details.",
+        "Use browser safe-browsing features and reputation extensions to reduce risk of visiting malicious sites.",
+        "Have a simple incident response plan: (1) disconnect from network, (2) change passwords from a secure device, (3) alert IT, (4) document the incident.",
+        "Encourage peers: share this checklist and promote 2FA/password-manager usage in student groups.",
+        "Contacts & resources: Campus IT Helpdesk: it-helpdesk@yourcollege.edu (replace with real contact)."
+      ];
+      const itemsHtml = items.map(i => `<li style="margin-bottom:10px">${i}</li>`).join("\n");
+      return `<!doctype html>
+<html>
+<head><meta charset="utf-8"/><title>${title}</title><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<style>body{font-family:Arial,Helvetica,sans-serif;margin:28px;color:#04202a} .card{max-width:880px;margin:0 auto;padding:22px;border:1px solid #e6eef6;border-radius:8px} h1{color:#063a44} ol{padding-left:18px} .meta{color:#536574;font-size:13px;margin-bottom:12px} footer{font-size:12px;color:#6b7780;margin-top:18px}</style>
+</head><body>
+  <div class="card">
+    <h1>${title}</h1>
+    <div class="meta">Generated: ${dateStr} · Source: Research report summary</div>
+    <ol>${itemsHtml}</ol>
+    <footer>Use this checklist to improve student cybersecurity practices. Replace campus contact details with your real helpdesk.</footer>
+  </div>
+</body>
+</html>`;
+    }
+
+    // Download hooks
+    document.getElementById('downloadChecklist').addEventListener('click', ()=>{
+      downloadTextFile('student_cybersecurity_checklist.txt', getChecklistText());
+    });
+    document.getElementById('downloadPrintable').addEventListener('click', ()=>{
+      const html = getPrintableHTML();
+      const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'student_cybersecurity_checklist.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // ---------- Scenario-based quiz ----------
+    const quizBtn = document.getElementById('startQuiz');
+    const quizDiv = document.getElementById('quiz');
+    const explanationsArea = document.getElementById('explanationsArea');
+
+    // 8 scenario questions with options, answers, explanation, actions
+    const QUESTIONS = [
+      {
+        id:1,
+        scenario: "You receive an email from 'accounts@yourbank.com' asking you to click a link and verify your password because of 'suspicious activity'. The email looks urgent and has a bank logo.",
+        q: "What should you do immediately?",
+        opts: [
+          "Click the link and enter your credentials to verify (do it quickly).",
+          "Ignore it — it's probably nothing.",
+          "Don't click the link; open your bank's website in a new tab (or call the bank) and check your account. Report the email to IT.",
+          "Reply to the email asking for more details."
+        ],
+        a:2,
+        explain: "This is a classic phishing attempt that uses urgency and branding. The safe approach is to access your bank's service directly (not via the email link) and report suspicious messages.",
+        actions: [
+          "Do NOT click the link or enter credentials.",
+          "Open the bank website manually (type URL) or use official mobile app.",
+          "If unsure, call the bank using a number from their official site.",
+          "Forward the phishing email to your campus IT/helpdesk and then delete it."
+        ]
+      },
+      {
+        id:2,
+        scenario: "You get an SMS: 'Your OTP is 123456' but you didn't request any OTP. A caller claims to be bank staff and asks you to read the code to 'verify your account'.",
+        q: "What is the safest action?",
+        opts: [
+          "Tell the caller the OTP so they can finish verification.",
+          "Ignore the caller and do NOT share the OTP; change your account password and contact the bank.",
+          "Share the OTP but change password later.",
+          "Block the number and continue as usual."
+        ],
+        a:1,
+        explain: "Sharing OTPs is dangerous — attackers ask for OTPs to take over accounts (SIM-swap or social engineering). Do not disclose OTPs to anyone.",
+        actions: [
+          "Do NOT share the OTP with anyone.",
+          "Immediately sign in via official channels and change your password.",
+          "Enable 2FA using an authenticator app if not already enabled.",
+          "Report the incident to your bank and campus IT."
+        ]
+      },
+      {
+        id:3,
+        scenario: "You're at a cafe and it offers 'Free_Public_WiFi' with no password. You need to check your online bank balance quickly.",
+        q: "What's the best immediate choice?",
+        opts: [
+          "Use the cafe Wi-Fi and log in — it's probably fine.",
+          "Use the bank app over your mobile data or use a trusted VPN before using Wi-Fi.",
+          "Open bank website in the browser over the public Wi-Fi without concern.",
+          "Ask the barista for their password so the network is private."
+        ],
+        a:1,
+        explain: "Public Wi-Fi can be intercepted. Using mobile data or a trusted VPN is safer for sensitive tasks.",
+        actions: [
+          "Prefer mobile data for banking; if necessary, use a reputable VPN.",
+          "Avoid sending passwords or OTPs over open Wi-Fi.",
+          "If you used public Wi-Fi for a sensitive login, change passwords afterward and monitor accounts."
+        ]
+      },
+      {
+        id:4,
+        scenario: "You find a USB stick in your dorm and it has files labeled 'Exam Solutions'.",
+        q: "What should you do?",
+        opts: [
+          "Plug it into your laptop to see what's inside.",
+          "Upload contents to cloud to check on another device.",
+          "Hand it to campus IT or dispose of it without inserting into any device.",
+          "Share it with friends — could be useful."
+        ],
+        a:2,
+        explain: "Unknown USB devices can contain malware that auto-executes. Never plug random media into your devices.",
+        actions: [
+          "Do NOT insert the USB into any device.",
+          "Hand it to campus IT so they can inspect safely in an isolated environment.",
+          "If you accidentally plugged it in, disconnect and run a full antivirus scan and inform IT."
+        ]
+      },
+      {
+        id:5,
+        scenario: "Your laptop displays a message that your files are encrypted and demands payment (ransom) to restore them.",
+        q: "What's the correct immediate response?",
+        opts: [
+          "Pay the ransom to get files back quickly.",
+          "Disconnect the device from the network, inform campus IT, and do NOT pay the ransom.",
+          "Restart the machine and hope the message disappears.",
+          "Ignore it and continue working — probably a prank."
+        ],
+        a:1,
+        explain: "Ransomware is serious. Paying doesn't guarantee recovery and encourages attackers. Isolate the machine and contact IT specialists.",
+        actions: [
+          "Disconnect the device from internet/network immediately.",
+          "Inform campus IT and provide details/screenshots.",
+          "Do NOT pay ransom. Restore from backups if available.",
+          "Preserve logs/evidence for incident response."
+        ]
+      },
+      {
+        id:6,
+        scenario: "You spot a small unauthorized transaction on your bank statement for a small amount you don't recognize.",
+        q: "What should you do first?",
+        opts: [
+          "Ignore it because the amount is small.",
+          "Contact the bank immediately to dispute/flag the transaction and change credentials.",
+          "Post about it on social media to warn others.",
+          "Wait a month — maybe it's a recurring fee."
+        ],
+        a:1,
+        explain: "Even small unauthorized transactions can indicate compromised cards/accounts. Quick action limits loss and helps investigation.",
+        actions: [
+          "Contact your bank right away to report and dispute the charge.",
+          "Change related account passwords and enable 2FA.",
+          "Review other recent transactions and monitor account closely.",
+          "If card compromised, request a new card and consider credit alerts."
+        ]
+      },
+      {
+        id:7,
+        scenario: "A friend DMs you a file and asks you to open it 'to fix a bug' even though they rarely send attachments.",
+        q: "What is the safest approach?",
+        opts: [
+          "Open the file — it's from a friend so likely safe.",
+          "Ask them to confirm over a call and scan the file before opening; if suspicious, do not open and report.",
+          "Forward it to other friends to see what they say.",
+          "Upload it to a file-conversion site to inspect contents."
+        ],
+        a:1,
+        explain: "Compromised accounts often spread malware via trusted contacts. Verify out-of-band and scan before opening.",
+        actions: [
+          "Contact your friend through a different channel (call/message) to confirm they sent it.",
+          "Scan the file with antivirus before opening in a sandboxed environment.",
+          "If they didn't send it, advise them to change their password and enable 2FA."
+        ]
+      },
+      {
+        id:8,
+        scenario: "An app you installed asks for permissions to read your SMS and contacts but the app function doesn't need it.",
+        q: "What should you do?",
+        opts: [
+          "Grant the permissions — apps often need access for full features.",
+          "Deny unnecessary permissions and uninstall the app if it requests excessive rights.",
+          "Ignore the prompt and continue using the app.",
+          "Share the app with classmates to check whether they grant permissions."
+        ],
+        a:1,
+        explain: "Least privilege principle: apps should only have permissions they genuinely need. Excessive permissions are a red flag.",
+        actions: [
+          "Deny unnecessary permissions immediately.",
+          "Check app reviews and developer reputation before installing.",
+          "If already granted, revoke the permissions in settings or uninstall the app."
+        ]
+      }
+    ];
+
+    // render one question card at a time with nav buttons
+    let currentIndex = 0;
+
+    function renderQuizCard(startIndex = 0) {
+      currentIndex = startIndex;
+      const q = QUESTIONS[startIndex];
+      quizDiv.innerHTML = "";
+
+      // scenario & question
+      const scen = document.createElement('div'); scen.className = 'scenario'; scen.textContent = q.scenario;
+      const qel = document.createElement('div'); qel.className = 'question'; qel.textContent = `${startIndex+1}. ${q.q}`;
+      quizDiv.appendChild(scen); quizDiv.appendChild(qel);
+
+      // options
+      const opts = document.createElement('div'); opts.className = 'options';
+      q.opts.forEach((opt,i)=>{
+        const btn = document.createElement('button');
+        btn.className = 'choice';
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.onclick = ()=>handleAnswer(btn, opts, q, i);
+        opts.appendChild(btn);
+      });
+      quizDiv.appendChild(opts);
+
+      // navigation: Previous | Next | Show all explanations
+      const nav = document.createElement('div'); nav.className='nav-container';
+      const prev = document.createElement('button'); prev.className='nav-btn'; prev.innerHTML = '← Previous';
+      prev.onclick = ()=>{ if (currentIndex>0) renderQuizCard(currentIndex-1); };
+      const next = document.createElement('button'); next.className='nav-btn'; next.innerHTML = 'Next →';
+      next.onclick = ()=>{ if (currentIndex < QUESTIONS.length-1) renderQuizCard(currentIndex+1); };
+      const showAll = document.createElement('button'); showAll.className='nav-btn secondary'; showAll.innerHTML='📘 Show all explanations';
+      showAll.onclick = ()=>showAllExplanations();
+      nav.appendChild(prev); nav.appendChild(next); nav.appendChild(showAll);
+      quizDiv.appendChild(nav);
+
+      // focus first option for keyboard accessibility
+      const first = quizDiv.querySelector('.choice'); if(first) first.focus();
+    }
+
+    function handleAnswer(btn, optsContainer, qObj, chosenIndex) {
+      // disable all choices for this question
+      const all = optsContainer.querySelectorAll('.choice');
+      all.forEach(c => { c.disabled = true; });
+
+      // mark chosen and correct/wrong
+      if (chosenIndex === qObj.a) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        // highlight correct
+        if (all[qObj.a]) all[qObj.a].classList.add('correct');
+      }
+
+      // show inline explanation and add to explanations panel (prepend)
+      showExplanationInline(qObj, chosenIndex === qObj.a);
+    }
+
+    // showExplanationInline + appendToExplanationsPanel + showAllExplanations (fixed order behavior)
+    function showExplanationInline(qObj, wasCorrect) {
+      // remove existing explanation block inside quiz card (if any)
+      const existing = quizDiv.querySelector('.explain');
+      if (existing) existing.remove();
+
+      const box = document.createElement('div'); box.className = 'explain';
+      const title = document.createElement('h4'); title.textContent = wasCorrect ? 'Good choice — recommended actions:' : 'Not quite — recommended actions:';
+      box.appendChild(title);
+
+      const para = document.createElement('div'); para.style.marginBottom='8px'; para.textContent = qObj.explain;
+      box.appendChild(para);
+
+      const ol = document.createElement('ol');
+      qObj.actions.forEach(act => { const li = document.createElement('li'); li.style.marginBottom='6px'; li.textContent = act; ol.appendChild(li); });
+      box.appendChild(ol);
+
+      quizDiv.appendChild(box);
+
+      // Add to the main explanations panel — newest-first for answered items
+      appendToExplanationsPanel(qObj, true);
+    }
+
+    /**
+     * appendToExplanationsPanel - inserts/updates explanation in explanationsArea
+     * @param {object} qObj - question object
+     * @param {boolean} prepend - if true: insert at top (newest-first); if false: append (natural order)
+     */
+    function appendToExplanationsPanel(qObj, prepend = true) {
+      const id = 'explain-' + qObj.id;
+      const old = document.getElementById(id);
+      if (old) old.remove();
+
+      const panel = document.createElement('div');
+      panel.id = id;
+      panel.className = 'expl-panel';
+      panel.innerHTML = `<strong>Scenario ${qObj.id}:</strong> ${qObj.scenario}<br><em style="color:#9aa7b2">${qObj.q}</em>`;
+
+      const expl = document.createElement('div'); expl.style.marginTop='8px'; expl.innerHTML = `<strong>Explanation:</strong> ${qObj.explain}`;
+      const actionsList = document.createElement('ol'); actionsList.style.marginTop='8px';
+      qObj.actions.forEach(a => { const li = document.createElement('li'); li.style.marginBottom='6px'; li.textContent = a; actionsList.appendChild(li); });
+
+      panel.appendChild(expl); panel.appendChild(actionsList);
+
+      if (prepend) {
+        explanationsArea.prepend(panel);
+      } else {
+        explanationsArea.appendChild(panel);
+      }
+    }
+
+    function showAllExplanations() {
+      // Clear and show explanations in natural order (1..N)
+      explanationsArea.innerHTML = "";
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        appendToExplanationsPanel(QUESTIONS[i], false); // append in ascending order
+      }
+      explanationsArea.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // Start / keyboard shortcuts
+    quizBtn.addEventListener('click', ()=>{ renderQuizCard(0); quizDiv.scrollIntoView({behavior:'smooth', block:'center'}); });
+    document.addEventListener('keydown', (e)=>{ if (e.key === 'q' && e.altKey) { renderQuizCard(0); } });
+
+    // ---------- Copyright: dynamic year insertion ----------
+    (function insertCopyright() {
+      const el = document.getElementById('copyright');
+      if (!el) return;
+      const year = new Date().getFullYear();
+      el.innerHTML = `© ${year} <a href="https://prathmeshlandge-8c5f0.web.app/port5.html">Prathmesh Landge</a>. All rights reserved.`;
+    })();
+
+    // Initialize (no automatic quiz rendering)
+  </script>
+</body>
+</html>
